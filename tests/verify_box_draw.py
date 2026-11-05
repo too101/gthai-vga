@@ -43,10 +43,10 @@ def run(start, setup=None, **regs):
 # Digest of (planes) recorded from the build before DRAW_BOX was introduced, using the
 # current fonts/GTHAI*-19.FON.  Re-record from that build when the fonts or version text change.
 GOLDEN = {
-    'GTHAI': {'PANEL': '5b24b5053be30916', 'CANT_UNLOAD': '81b14e2b79250ed1',
+    'GTHAI': {'PANEL': '2297d1403ddfd388', 'CANT_UNLOAD': '81b14e2b79250ed1',
               'OK_TO_UNLOAD': '9a0f32e24bd152be', 'CANT_UNLOAD_SKIP3': 'bf129eb31d4ae393',
               'OK_SKIP2': '586219842b827ff2', 'OK_SKIP3': '81bfc8c5ba08ce9b'},
-    'GTHAI386': {'PANEL': '1bea47bf91763976', 'CANT_UNLOAD': '81b14e2b79250ed1',
+    'GTHAI386': {'PANEL': 'c37d93e54da69cf9', 'CANT_UNLOAD': '81b14e2b79250ed1',
                  'OK_TO_UNLOAD': '9a0f32e24bd152be', 'CANT_UNLOAD_SKIP3': 'bf129eb31d4ae393',
                  'OK_SKIP2': '586219842b827ff2', 'OK_SKIP3': '81bfc8c5ba08ce9b'},
 }

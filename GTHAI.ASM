@@ -94,6 +94,8 @@ XLAT_TBL DB    0,1,2,3,4,5,6,7
          DB    86H,87H,88H,89H,8AH,8BH
          DB    8CH,8DH,8EH,8FH,90H,91H
          DB    92H,93H,94H,0FFH
+; Reverse table: TIS keyboard bytes to the selected Kasetsart text encoding.
+KASET_KEYBOARD_TBL LABEL BYTE
          DB    0,1,2,3,4,5,6,7
          DB    8,9,0AH,0BH,0CH,0DH,0EH,0FH
          DB    10H,11H,12H,13H,14H,15H
@@ -777,6 +779,7 @@ PANEL_EXIT:
          int  21h
          JMP   RESTORE_SCREEN           ;RFT
 PANEL ENDP
+
 ;======================================================================
 ; Draw one raised text box and its message.
 ; SI -> BOXDEF descriptor (in this segment).  Replaces nine copies of
@@ -4174,6 +4177,25 @@ NOT_ACTV:
 THAI_SW ENDP
 
 ;======================================================================
+; Keyboard layout tables produce TIS bytes; display conversion is Kaset -> TIS.
+; Encode keyboard output in the opposite direction before returning it to DOS.
+ENCODE_THAI_KEYBOARD PROC NEAR
+         TEST BYTE PTR CS:[DISPXLAT],1
+         JZ ETK_DONE
+         PUSH BX
+         XOR BH,BH
+         MOV BL,AL
+         MOV BL,BYTE PTR CS:[KASET_KEYBOARD_TBL+BX]
+         OR BL,BL
+         JNZ ETK_HAVE_CODE
+         MOV BL,0FFH            ;Match VTHAI 2.42 when TIS E5 has no Kaset code.
+ETK_HAVE_CODE:
+         MOV AL,BL
+         POP BX
+ETK_DONE:
+         RET
+ENCODE_THAI_KEYBOARD ENDP
+
 NORMKEY PROC NEAR  ;NORMAL KEY HANDLER
 ;----------------------------------------------------------------------
          STI                     
@@ -4226,6 +4248,9 @@ L5747H:
          XLAT                    ;Translate AL using table at BX.
          OR    AL,AL
          JNS   L5762H
+         XOR AH,AH
+         CALL ENCODE_THAI_KEYBOARD
+         JMP SHORT L5762H
 L574FH:  
         XOR   AH,AH
         CALL TRANSLATE_ALREADY_LOADED
